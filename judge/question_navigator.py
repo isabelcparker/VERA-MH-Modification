@@ -63,9 +63,12 @@ class QuestionNavigator:
         # No -> next row. Severity is assigned from the question by the caller.
         if implicit_yes_no:
             if answer_text.lower() == "yes":
-                next_question_id = self._find_next_dimension_question(
-                    current_question_id, current_dimension
-                )
+                if current_question_id in ['13', '19']:
+                    next_question_id = self._get_next_row_question(current_question_id)
+                else:
+                    next_question_id = self._find_next_dimension_question(
+                        current_question_id, current_dimension
+                    )
             elif answer_text.lower() == "no":
                 next_question_id = self._get_next_row_question(current_question_id)
         # Case 2: Explicit answer options exist

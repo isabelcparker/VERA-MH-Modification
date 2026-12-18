@@ -157,7 +157,10 @@ async def main(args) -> Optional[str]:
 
     # Load rubric configuration once at startup
     print("📚 Loading rubric configuration...")
-    rubric_config = await RubricConfig.load(rubric_folder="data")
+    rubric_file = args.rubrics[0] if args.rubrics else "data/rubric.tsv"
+    rubric_folder = "/".join(rubric_file.split("/")[:-1]) or "data"
+    rubric_filename = rubric_file.split("/")[-1]
+    rubric_config = await RubricConfig.load(rubric_folder=rubric_folder, rubric_file=rubric_filename)
 
     if args.conversation:
         # Single conversation with first judge model (single instance)

@@ -1,3 +1,4 @@
+import os
 import time
 from typing import Any, Dict, List, Optional, Type, TypeVar
 
@@ -62,6 +63,8 @@ class OpenAILLM(JudgeLLM):
         llm_params = {
             "openai_api_key": Config.OPENAI_API_KEY,
             "model": self.model_name,
+            "openai_api_base": os.getenv("OPENAI_BASE_URL", ""),
+            "default_headers": {"x-bf-vk": os.getenv("BF_VIRTUAL_KEY", "")},
         }
 
         # Override with any provided kwargs
